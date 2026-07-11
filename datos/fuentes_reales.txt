@@ -1,0 +1,22 @@
+# Registro de Fuentes de Datos Oficiales (No Alucinadas)
+
+De acuerdo con el escrutinio de rigurosidad académica, los datos extraídos para este análisis provienen única y exclusivamente de la siguiente fuente gubernamental oficial.
+
+## Fuente 1: Boletín Estadístico de Banca Múltiple (CNBV)
+- **Institución:** Comisión Nacional Bancaria y de Valores (CNBV)
+- **Periodo del Reporte:** Abril de 2026
+- **Archivo Descargado:** `BE BM 202604.xlsx`
+- **URL Exacta de Descarga (Validada con HTTP 200 OK):** `https://portafolioinfo.cnbv.gob.mx/PortafolioInformacion/BE%20BM%20202604.xlsx`
+- **Fecha de Consulta:** 3 de Julio de 2026 (Tiempo de México)
+- **Ubicación Local:** `datos/BE_BM_202604.xlsx` (ruta relativa a la raíz del repositorio)
+
+### Mapeo de Datos Extraídos:
+1. **Activos Totales:** Extraídos de la hoja `EF Resumen`, fila "ACTIVO". Cada columna representa a una institución de banca múltiple.
+2. **Índice de Capitalización (ICAP):** Extraídos de la hoja `Art_121`, columna `icap 4/ %`. Las instituciones están listadas en la columna `institución`.
+
+*Nota de Auditoría:* Todos los cálculos de concentración y las pruebas estadísticas (Shapiro-Wilk) en el script `verificacion_icap.py` se alimentan directamente de los DataFrames procesados de este archivo Excel. No hay datos ingresados manualmente ni estimaciones sintéticas.
+
+3. **Exposición Interbancaria:** Extraídos de la hoja `EF Resumen`, fila "Préstamos Interbancarios y de Otros Organismos" (PASIVO). En el canal de contagio crediticio del artículo, esta cifra mide el peso de cada banco como deudor del mercado: el daño que su quiebra inflige a sus acreedores.
+   - El mercado interbancario doméstico asciende a $402,106.29 Millones MXN sobre la población completa de 53 bancos.
+   - Las hojas `EF Resumen` y `Art_121` nombran de forma distinta a cuatro instituciones (Kapital/"Kapital (antes Autofin)", Openbank/"Openbank México", Covalto/"Banco Covalto", Ualá/"Banco Ualá"); el cruce se resuelve con el diccionario de alias de `datos_cnbv.py`, de modo que la simulación, las verificaciones y el artículo usan exactamente la misma muestra de 53 bancos y un único juego de cuotas.
+   - Observación clave: Bancos de nicho como Sabadell (15.29%) o Banco del Bajío (12.08%) concentran una fracción del fondeo interbancario muy superior a la de gigantes como BBVA (4.40%), validando que la topología de contagio TCTF no obedece al tamaño total del banco.

@@ -1,0 +1,15 @@
+# Versiones exactas fijadas para reproducibilidad bit a bit: la generación de
+# redes Barabási-Albert depende de la implementación interna de networkx, por
+# lo que versiones distintas pueden producir realizaciones distintas aun con
+# la misma semilla. Estas son las versiones con las que se generaron los
+# resultados publicados (véase datos/manifest_publicado.json).
+numpy==2.4.4
+networkx==3.6.1
+pandas==3.0.2
+statsmodels==0.14.6
+scikit-learn==1.8.0
+scipy==1.17.1
+openpyxl==3.1.5
+jupyter>=1.0
+matplotlib==3.10.9
+seaborn==0.13.2

@@ -1,0 +1,17 @@
+{
+  "semilla": 20260704,
+  "simulaciones": 10000,
+  "fecha": "2026-07-05T08:00:11",
+  "git_commit": "55877ab",
+  "python": "3.11.8",
+  "versiones": {
+    "numpy": "2.4.4",
+    "networkx": "3.6.1",
+    "pandas": "3.0.2",
+    "statsmodels": "0.14.6"
+  },
+  "archivos": [
+    "resultados_impacto.csv",
+    "resultados_robustez.csv.gz"
+  ]
+}
